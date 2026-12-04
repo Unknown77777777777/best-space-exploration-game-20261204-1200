@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERCHART — Last Survey of Veyra Hollow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="map" aria-label="Star map of Veyra Hollow"></canvas>
+    <div id="banner" class="hidden"></div>
+    <div id="discovery-card" class="hidden"></div>
+    <div id="overlay" class="hidden"></div>
+  </main>
+
+  <aside id="panel">
+    <header id="title-block">
+      <h1>EMBERCHART</h1>
+      <p>LAST SURVEY OF VEYRA HOLLOW</p>
+    </header>
+
+    <section id="vitals">
+      <div class="vital">
+        <span class="vital-label">FUEL</span>
+        <span id="fuel-value" class="vital-value">80</span>
+        <div class="bar"><div id="fuel-bar"></div></div>
+      </div>
+      <div class="vital">
+        <span class="vital-label">COLLAPSE</span>
+        <span id="timer-value" class="vital-value">4:00</span>
+        <div class="bar"><div id="timer-bar"></div></div>
+      </div>
+      <div class="vital hull-row">
+        <span class="vital-label">HULL</span>
+        <span id="hull-value">100</span>
+        <div class="bar hull-bar"><div id="hull-bar"></div></div>
+      </div>
+    </section>
+
+    <section id="score-row">
+      <div id="score-block">
+        <span class="vital-label">SCORE</span>
+        <span id="score-value">0</span>
+      </div>
+      <div id="resources">
+        <div class="resource"><span class="res-dot alloy"></span>ALLOY<b id="res-alloy">0</b></div>
+        <div class="resource"><span class="res-dot volatiles"></span>VOLATILES<b id="res-volatiles">0</b></div>
+        <div class="resource"><span class="res-dot data"></span>DATA<b id="res-data">0</b></div>
+      </div>
+    </section>
+
+    <section id="target-panel">
+      <div class="panel-heading">TARGET</div>
+      <div id="target-name">No target locked</div>
+      <div id="target-stats">Click a site on the chart to lock it.</div>
+      <div id="target-readout"></div>
+      <button id="autopilot-btn" type="button" disabled>AUTOPILOT BURN [ENTER]</button>
+    </section>
+
+    <button id="scan-btn" type="button" disabled>◉ SCAN [SPACE]</button>
+
+    <section id="log-panel">
+      <div class="panel-heading">DISCOVERY LOG <span id="log-count"></span></div>
+      <div id="chart-progress">
+        <div id="chart-progress-bar"></div>
+        <span id="chart-progress-text"></span>
+      </div>
+      <ul id="discovery-log"></ul>
+    </section>
+
+    <section id="orders">
+      <div class="panel-heading">CAPTAIN'S ORDERS</div>
+      <p>Far sites pay more. Leads reveal hidden caches.</p>
+    </section>
+  </aside>
+
+  <footer id="controls-strip">
+    <span><b>WASD / arrows</b> thrust</span>
+    <span><b>Click</b> lock target</span>
+    <span><b>Enter</b> autopilot</span>
+    <span><b>Space</b> scan</span>
+    <span><b>H</b> help</span>
+    <span><b>P</b> pause</span>
+    <span><b>M</b> mute</span>
+    <span><b>R</b> restart</span>
+  </footer>
+</div>
+<script type="module" src="src/main-loop.js"></script>
+</body>
+</html>
